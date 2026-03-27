@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="The Creative Coder — Premium & Free source codes for web developers and programmers. Download ready-to-use templates, scripts, and full projects."/>
+  <meta name="keywords" content="source code, web development, programming, free code, paid code, templates, scripts"/>
+  <title>The Creative Coder — Premium Source Code Marketplace</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+
+  <style>
+    /* ─── CSS VARIABLES ─────────────────────────────────────────────── */
+    :root {
+      --bg:        #04060f;
+      --surface:   #080d1c;
+      --card:      #0b1228;
+      --border:    rgba(0,200,255,0.12);
+      --cyan:      #00c8ff;
+      --cyan-dim:  rgba(0,200,255,0.18);
+      --green:     #00ffb2;
+      --purple:    #7b5cff;
+      --text:      #d6e4f0;
+      --muted:     #5a7a9a;
+      --white:     #ffffff;
+      --font-hd:   'Orbitron', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --glow:      0 0 24px rgba(0,200,255,0.35);
+    }
+
+    /* ─── RESET & BASE ──────────────────────────────────────────────── */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    ::selection { background: var(--cyan); color: var(--bg); }
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── NOISE OVERLAY ─────────────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 200px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ─── SCROLLBAR ─────────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 3px; }
+
+    /* ─── NAVBAR ────────────────────────────────────────────────────── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 18px 0;
+      transition: background 0.4s, padding 0.4s, backdrop-filter 0.4s;
+    }
+    #navbar.scrolled {
+      background: rgba(4,6,15,0.85);
+      backdrop-filter: blur(18px);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--font-hd);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+    }
+    .nav-logo span { color: var(--green); }
+    .navbar-toggler { border: 1px solid var(--border); }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0,200,255,0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+    .nav-link-custom {
+      font-family: var(--font-hd);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: var(--muted) !important;
+      margin: 0 10px;
+      transition: color 0.3s;
+      text-transform: uppercase;
+    }
+    .nav-link-custom:hover { color: var(--cyan) !important; }
+    .nav-cta {
+      font-family: var(--font-hd);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      background: transparent;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      padding: 8px 22px;
+      border-radius: 2px;
+      transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+      text-transform: uppercase;
+    }
+    .nav-cta:hover {
+      background: var(--cyan);
+      color: var(--bg);
+      box-shadow: var(--glow);
+    }
+
+    /* ─── HERO ──────────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 55% at 60% 40%, rgba(0,200,255,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 20% 80%, rgba(123,92,255,0.08) 0%, transparent 60%),
+        url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1800&q=80') center/cover no-repeat;
+      filter: brightness(0.18) saturate(1.4);
+      z-index: -1;
+    }
+    /* animated grid lines */
+    .hero-grid {
+      position: absolute; inset: 0; z-index: -1;
+      background-image:
+        linear-gradient(rgba(0,200,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,200,255,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridPan 20s linear infinite;
+    }
+    @keyframes gridPan {
+      0%   { background-position: 0 0; }
+      100% { background-position: 60px 60px; }
+    }
+    /* glowing orb */
+    .hero-orb {
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,200,255,0.12) 0%, transparent 70%);
+      top: 50%; right: 5%;
+      transform: translateY(-50%);
+      animation: pulse 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes pulse {
+      0%,100% { transform: translateY(-50%) scale(1); opacity:1; }
+      50%      { transform: translateY(-50%) scale(1.1); opacity:0.7; }
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-hd);
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      color: var(--cyan);
+      border: 1px solid var(--cyan-dim);
+      background: rgba(0,200,255,0.06);
+      padding: 6px 16px;
+      border-radius: 2px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .hero-tag .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--green);
+      animation: blink 1.2s step-start infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+    .hero-title {
+      font-family: var(--font-hd);
+      font-size: clamp(2.4rem, 6vw, 4.8rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+    .hero-title .accent { color: var(--cyan); }
+    .hero-title .accent2 { color: var(--green); }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+    .btn-primary-custom {
+      font-family: var(--font-hd);
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: var(--cyan);
+      color: var(--bg);
+      border: none;
+      padding: 14px 36px;
+      border-radius: 2px;
+      font-weight: 700;
+      transition: box-shadow 0.3s, transform 0.2s;
+      cursor: pointer;
+    }
+    .btn-primary-custom:hover {
+      box-shadow: 0 0 36px rgba(0,200,255,0.55);
+      transform: translateY(-2px);
+      color: var(--bg);
+    }
+    .btn-ghost {
+      font-family: var(--font-hd);
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 13px 36px;
+      border-radius: 2px;
+      transition: border-color 0.3s, color 0.3s;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+    .hero-stats {
+      display: flex; gap: 40px;
+      margin-top: 56px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-val {
+      font-family: var(--font-hd);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+    .stat-lbl {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ─── SECTION COMMONS ───────────────────────────────────────────── */
+    section { position: relative; z-index: 1; }
+    .section-pad { padding: 110px 0; }
+    .section-eyebrow {
+      font-family: var(--font-hd);
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-hd);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 540px;
+    }
+    .divider {
+      width: 48px; height: 2px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+      margin: 20px 0;
+    }
+
+    /* ─── SCROLL REVEAL ─────────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-left  { opacity:0; transform: translateX(-50px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .reveal-right { opacity:0; transform: translateX(50px);  transition: opacity 0.75s ease, transform 0.75s ease; }
+    .reveal-left.visible,
+    .reveal-right.visible { opacity:1; transform: none; }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+
+    /* ─── TICKER BANNER ─────────────────────────────────────────────── */
+    .ticker-wrap {
+      background: var(--cyan);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 10px 0;
+    }
+    .ticker-inner {
+      display: inline-block;
+      animation: ticker 25s linear infinite;
+    }
+    .ticker-inner span {
+      font-family: var(--font-hd);
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bg);
+      margin: 0 32px;
+    }
+    @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+    /* ─── ABOUT ─────────────────────────────────────────────────────── */
+    #about { background: var(--surface); }
+    .about-img-wrap {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .about-img-wrap img {
+      width: 100%; height: 440px; object-fit: cover;
+      filter: brightness(0.65) saturate(1.2);
+      border-radius: 4px;
+    }
+    .about-img-wrap::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(0,200,255,0.15) 0%, transparent 60%);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .about-corner {
+      position: absolute;
+      width: 20px; height: 20px;
+      z-index: 2;
+    }
+    .about-corner.tl { top: 10px; left: 10px; border-top: 2px solid var(--cyan); border-left: 2px solid var(--cyan); }
+    .about-corner.br { bottom: 10px; right: 10px; border-bottom: 2px solid var(--cyan); border-right: 2px solid var(--cyan); }
+    .feature-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--cyan-dim);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      color: var(--cyan);
+      margin: 4px 4px 4px 0;
+    }
+
+    /* ─── PROJECTS / PRODUCTS ───────────────────────────────────────── */
+    #projects { background: var(--bg); }
+    .filter-bar {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 48px;
+    }
+    .filter-btn {
+      font-family: var(--font-hd);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 20px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .filter-btn:hover,
+    .filter-btn.active { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-dim); }
+    .code-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      height: 100%;
+      display: flex; flex-direction: column;
+    }
+    .code-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--cyan);
+      box-shadow: 0 0 32px rgba(0,200,255,0.12);
+    }
+    .card-img-wrap { position: relative; overflow: hidden; }
+    .card-img-wrap img {
+      width: 100%; height: 200px; object-fit: cover;
+      transition: transform 0.5s;
+      filter: brightness(0.7) saturate(1.1);
+    }
+    .code-card:hover .card-img-wrap img { transform: scale(1.06); }
+    .card-badge {
+      position: absolute; top: 12px; right: 12px;
+      font-family: var(--font-hd);
+      font-size: 0.55rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 2px;
+    }
+    .badge-free  { background: var(--green);  color: var(--bg); }
+    .badge-paid  { background: var(--purple); color: var(--white); }
+    .badge-hot   { background: var(--cyan);   color: var(--bg); }
+    .card-body-custom {
+      padding: 22px;
+      flex: 1;
+      display: flex; flex-direction: column;
+    }
+    .card-tech-row {
+      display: flex; gap: 6px; flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .tech-tag {
+      font-size: 0.65rem;
+      background: rgba(123,92,255,0.15);
+      color: var(--purple);
+      border: 1px solid rgba(123,92,255,0.25);
+      padding: 2px 9px;
+      border-radius: 2px;
+      font-weight: 500;
+    }
+    .card-title-custom {
+      font-family: var(--font-hd);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      flex: 1;
+      margin-bottom: 18px;
+    }
+    .card-footer-custom {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+    .price-free { font-family: var(--font-hd); font-size: 0.9rem; color: var(--green); font-weight: 700; }
+    .price-paid { font-family: var(--font-hd); font-size: 0.9rem; color: var(--cyan); font-weight: 700; }
+    .price-old  { font-size: 0.75rem; color: var(--muted); text-decoration: line-through; margin-left: 6px; }
+    .btn-card {
+      font-family: var(--font-hd);
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      background: transparent;
+      padding: 7px 16px;
+      border-radius: 2px;
+      transition: all 0.25s;
+    }
+    .btn-card:hover { background: var(--cyan); color: var(--bg); box-shadow: var(--glow); }
+
+    /* ─── SERVICES / FEATURES ───────────────────────────────────────── */
+    #services { background: var(--surface); }
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 36px 28px;
+      transition: border-color 0.3s, transform 0.3s;
+      height: 100%;
+    }
+    .service-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-4px);
+    }
+    .service-icon {
+      font-size: 2rem;
+      color: var(--cyan);
+      margin-bottom: 20px;
+      display: block;
+    }
+    .service-title {
+      font-family: var(--font-hd);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .service-desc { font-size: 0.9rem; color: var(--muted); font-weight: 300; }
+
+    /* ─── TESTIMONIALS ──────────────────────────────────────────────── */
+    #testimonials { background: var(--bg); }
+    .testi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 32px 28px;
+      position: relative;
+      height: 100%;
+    }
+    .testi-card::before {
+      content: '"';
+      font-family: var(--font-hd);
+      font-size: 5rem;
+      line-height: 1;
+      color: var(--cyan);
+      opacity: 0.12;
+      position: absolute;
+      top: 10px; left: 20px;
+    }
+    .testi-text { font-size: 0.95rem; color: var(--text); font-weight: 300; margin-bottom: 24px; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--cyan);
+      object-fit: cover;
+    }
+    .testi-name { font-weight: 500; color: var(--white); font-size: 0.9rem; }
+    .testi-role { font-size: 0.75rem; color: var(--muted); }
+    .stars { color: var(--cyan); font-size: 0.8rem; margin-bottom: 14px; }
+
+    /* ─── PRICING ───────────────────────────────────────────────────── */
+    #pricing { background: var(--surface); }
+    .pricing-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 40px 32px;
+      text-align: center;
+      height: 100%;
+      transition: transform 0.3s, border-color 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .pricing-card.featured {
+      border-color: var(--cyan);
+      background: linear-gradient(135deg, rgba(0,200,255,0.06) 0%, var(--card) 60%);
+    }
+    .pricing-card:hover { transform: translateY(-6px); }
+    .pricing-popular {
+      position: absolute; top: 0; right: 0;
+      font-family: var(--font-hd);
+      font-size: 0.55rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: var(--cyan);
+      color: var(--bg);
+      padding: 5px 14px;
+      border-radius: 0 0 0 8px;
+    }
+    .pricing-plan-name {
+      font-family: var(--font-hd);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .pricing-price {
+      font-family: var(--font-hd);
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .pricing-price sup { font-size: 1.1rem; color: var(--cyan); }
+    .pricing-price span { font-size: 0.9rem; color: var(--muted); font-weight: 400; }
+    .pricing-divider { border-color: var(--border); margin: 24px 0; }
+    .pricing-feature {
+      font-size: 0.88rem;
+      color: var(--text);
+      text-align: left;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .pricing-feature i { color: var(--cyan); }
+    .pricing-feature.off { color: var(--muted); text-decoration: line-through; }
+    .pricing-feature.off i { color: var(--muted); }
+
+    /* ─── CONTACT ───────────────────────────────────────────────────── */
+    #contact { background: var(--bg); }
+    .contact-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 30% 50%, rgba(123,92,255,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 80% 30%, rgba(0,200,255,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .contact-input {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--text);
+      padding: 14px 18px;
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.3s;
+      margin-bottom: 18px;
+    }
+    .contact-input:focus { border-color: var(--cyan); }
+    .contact-input::placeholder { color: var(--muted); }
+    textarea.contact-input { resize: vertical; min-height: 130px; }
+    .contact-info-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      margin-bottom: 24px;
+    }
+    .contact-info-icon {
+      width: 42px; height: 42px;
+      background: var(--cyan-dim);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--cyan);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-info-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+    .contact-info-val   { font-size: 0.95rem; color: var(--text); }
+
+    /* ─── FOOTER ────────────────────────────────────────────────────── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 60px 0 30px;
+    }
+    .footer-logo {
+      font-family: var(--font-hd);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 12px;
+    }
+    .footer-logo span { color: var(--green); }
+    .footer-desc { font-size: 0.88rem; color: var(--muted); max-width: 260px; }
+    .footer-heading {
+      font-family: var(--font-hd);
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 18px;
+    }
+    .footer-link {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      transition: color 0.25s;
+    }
+    .footer-link:hover { color: var(--cyan); }
+    .footer-social { display: flex; gap: 12px; margin-top: 20px; }
+    .social-icon {
+      width: 38px; height: 38px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted);
+      font-size: 1rem;
+      transition: all 0.25s;
+    }
+    .social-icon:hover { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-dim); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      margin-top: 48px;
+      padding-top: 24px;
+      display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between;
+      gap: 12px;
+    }
+    .footer-bottom p { font-size: 0.8rem; color: var(--muted); margin: 0; }
+    .footer-bottom a { color: var(--cyan); }
+
+    /* ─── SCROLL TO TOP ─────────────────────────────────────────────── */
+    #scrollTop {
+      position: fixed; bottom: 30px; right: 30px;
+      width: 44px; height: 44px;
+      background: var(--cyan);
+      color: var(--bg);
+      border: none; border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s, box-shadow 0.3s;
+      z-index: 999;
+    }
+    #scrollTop.show { opacity: 1; pointer-events: all; }
+    #scrollTop:hover { box-shadow: var(--glow); }
+
+    /* ─── TERMINAL ANIMATION ────────────────────────────────────────── */
+    .terminal-box {
+      background: #040810;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 22px 24px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.82rem;
+    }
+    .terminal-bar {
+      display: flex; gap: 7px; margin-bottom: 16px;
+    }
+    .terminal-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .t-red   { background: #ff5f57; }
+    .t-yellow{ background: #febc2e; }
+    .t-green { background: #28c840; }
+    .terminal-line { color: var(--text); margin-bottom: 4px; }
+    .terminal-line .prompt { color: var(--cyan); }
+    .terminal-line .cmd    { color: var(--green); }
+    .terminal-line .out    { color: var(--muted); }
+    .cursor-blink {
+      display: inline-block;
+      width: 8px; height: 14px;
+      background: var(--cyan);
+      animation: cursorBlink 0.9s step-start infinite;
+      vertical-align: text-bottom;
+    }
+    @keyframes cursorBlink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────────────── */
+    @media(max-width: 991px) {
+      .hero-orb { width: 280px; height: 280px; right: -60px; }
+      .hero-stats { gap: 24px; }
+    }
+    @media(max-width: 767px) {
+      .hero-orb { display: none; }
+      .hero-stats { flex-wrap: wrap; gap: 20px; }
+      .section-pad { padding: 70px 0; }
+      .pricing-card { margin-bottom: 24px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ─── NAVBAR ─────────────────────────────────────────────────────────── -->
+<nav id="navbar" class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand nav-logo" href="#hero">The Creative<span>Coder</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link-custom" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link-custom" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link-custom" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link-custom" href="#pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link-custom" href="#testimonials">Reviews</a></li>
+        <li class="nav-item ms-lg-3 mt-3 mt-lg-0"><a class="nav-cta" href="#contact">Get Access</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── HERO ───────────────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <div class="hero-tag">
+          <span class="dot"></span>
+          Live — 200+ projects available
+        </div>
+        <h1 class="hero-title">
+          Access<br/>
+          <span class="accent">Premium</span> Source<br/>
+          Code <span class="accent2">Instantly</span>
+        </h1>
+        <p class="hero-sub">
+          Production-ready templates, scripts, and full-stack projects crafted for web developers and programmers. Free & paid tiers available.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#projects" class="btn-primary-custom">Browse Projects</a>
+          <a href="#about" class="btn-ghost">Learn More</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-val">200+</div>
+            <div class="stat-lbl">Source Codes</div>
+          </div>
+          <div>
+            <div class="stat-val">12K+</div>
+            <div class="stat-lbl">Developers</div>
+          </div>
+          <div>
+            <div class="stat-val">98%</div>
+            <div class="stat-lbl">Satisfaction</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- terminal card -->
+      <div class="col-lg-5 d-none d-lg-block">
+        <div class="terminal-box reveal reveal-right">
+          <div class="terminal-bar">
+            <div class="terminal-dot t-red"></div>
+            <div class="terminal-dot t-yellow"></div>
+            <div class="terminal-dot t-green"></div>
+          </div>
+          <div class="terminal-line"><span class="prompt">~/The Creative Coder $</span> <span class="cmd">ls projects/</span></div>
+          <div class="terminal-line"><span class="out">ecommerce-react/</span></div>
+          <div class="terminal-line"><span class="out">admin-dashboard/</span></div>
+          <div class="terminal-line"><span class="out">auth-system-node/</span></div>
+          <div class="terminal-line"><span class="out">chat-app-socket/</span></div>
+          <div class="terminal-line"><span class="out">portfolio-next/</span></div>
+          <div class="terminal-line" style="margin-top:12px"><span class="prompt">~/The Creative Coder $</span> <span class="cmd">clone ecommerce-react</span></div>
+          <div class="terminal-line"><span class="out">✔ Cloning into 'ecommerce-react'...</span></div>
+          <div class="terminal-line"><span class="out">✔ Installing dependencies...</span></div>
+          <div class="terminal-line"><span class="out">✔ Ready in 2.3s</span></div>
+          <div class="terminal-line" style="margin-top:12px"><span class="prompt">~/The Creative Coder $</span> <span class="cursor-blink"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TICKER ─────────────────────────────────────────────────────────── -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span>React.js</span><span>★</span>
+    <span>Node.js</span><span>★</span>
+    <span>Next.js</span><span>★</span>
+    <span>Vue.js</span><span>★</span>
+    <span>Python Django</span><span>★</span>
+    <span>Laravel PHP</span><span>★</span>
+    <span>MongoDB</span><span>★</span>
+    <span>Tailwind CSS</span><span>★</span>
+    <span>TypeScript</span><span>★</span>
+    <span>Firebase</span><span>★</span>
+    <span>GraphQL</span><span>★</span>
+    <span>REST APIs</span><span>★</span>
+    <!-- duplicate for seamless loop -->
+    <span>React.js</span><span>★</span>
+    <span>Node.js</span><span>★</span>
+    <span>Next.js</span><span>★</span>
+    <span>Vue.js</span><span>★</span>
+    <span>Python Django</span><span>★</span>
+    <span>Laravel PHP</span><span>★</span>
+    <span>MongoDB</span><span>★</span>
+    <span>Tailwind CSS</span><span>★</span>
+    <span>TypeScript</span><span>★</span>
+    <span>Firebase</span><span>★</span>
+    <span>GraphQL</span><span>★</span>
+    <span>REST APIs</span><span>★</span>
+  </div>
+</div>
+
+<!-- ─── ABOUT ───────────────────────────────────────────────────────────── -->
+<section id="about" class="section-pad">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 reveal reveal-left">
+        <div class="about-img-wrap">
+          <div class="about-corner tl"></div>
+          <div class="about-corner br"></div>
+          <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=900&q=80" alt="Developer coding"/>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal reveal-right">
+        <p class="section-eyebrow">About The Creative Coder</p>
+        <h2 class="section-title">Built by developers,<br/>for developers.</h2>
+        <div class="divider"></div>
+        <p class="section-sub" style="max-width:100%">
+          The Creative Coder is a curated marketplace of battle-tested source code. Whether you're bootstrapping a startup, learning a new stack, or shipping a client project — our codebase library saves you hundreds of hours of development time.
+        </p>
+        <p class="section-sub mt-3" style="max-width:100%">
+          Every project is documented, tested, and built following best practices. Get access to clean, scalable, and maintainable code in seconds.
+        </p>
+        <div class="mt-4">
+          <span class="feature-pill"><i class="bi bi-check-circle-fill"></i> Clean Architecture</span>
+          <span class="feature-pill"><i class="bi bi-check-circle-fill"></i> Documented</span>
+          <span class="feature-pill"><i class="bi bi-check-circle-fill"></i> Responsive</span>
+          <span class="feature-pill"><i class="bi bi-check-circle-fill"></i> SEO Optimized</span>
+          <span class="feature-pill"><i class="bi bi-check-circle-fill"></i> Active Support</span>
+          <span class="feature-pill"><i class="bi bi-check-circle-fill"></i> Regular Updates</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROJECTS ────────────────────────────────────────────────────────── -->
+<section id="projects" class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <p class="section-eyebrow">Source Code Library</p>
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="divider mx-auto"></div>
+      <p class="section-sub mx-auto text-center">Download and deploy instantly. Production-ready code for every use case.</p>
+    </div>
+
+    <!-- filter -->
+    <div class="filter-bar justify-content-center reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="free">Free</button>
+      <button class="filter-btn" data-filter="paid">Paid</button>
+      <button class="filter-btn" data-filter="react">React</button>
+      <button class="filter-btn" data-filter="node">Node</button>
+      <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+    </div>
+
+    <div class="row g-4">
+      <!-- card 1 -->
+      <div class="col-md-6 col-lg-4 reveal delay-1">
+        <div class="code-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1557821552-17105176677c?w=800&q=80" alt="E-Commerce"/>
+            <span class="card-badge badge-paid">Paid</span>
+          </div>
+          <div class="card-body-custom">
+            <div class="card-tech-row">
+              <span class="tech-tag">React</span>
+              <span class="tech-tag">Node.js</span>
+              <span class="tech-tag">MongoDB</span>
+            </div>
+            <div class="card-title-custom">E-Commerce Platform</div>
+            <p class="card-desc">Full-featured online store with cart, payments, admin panel, and order management.</p>
+            <div class="card-footer-custom">
+              <div><span class="price-paid">$29</span><span class="price-old">$59</span></div>
+              <a href="#contact" class="btn-card">Get Code</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card 2 -->
+      <div class="col-md-6 col-lg-4 reveal delay-2">
+        <div class="code-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80" alt="Dashboard"/>
+            <span class="card-badge badge-hot">🔥 Hot</span>
+          </div>
+          <div class="card-body-custom">
+            <div class="card-tech-row">
+              <span class="tech-tag">React</span>
+              <span class="tech-tag">Tailwind</span>
+              <span class="tech-tag">Chart.js</span>
+            </div>
+            <div class="card-title-custom">Admin Dashboard UI</div>
+            <p class="card-desc">Modern analytics dashboard with charts, tables, dark mode and fully responsive layout.</p>
+            <div class="card-footer-custom">
+              <div><span class="price-free">FREE</span></div>
+              <a href="#contact" class="btn-card">Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card 3 -->
+      <div class="col-md-6 col-lg-4 reveal delay-3">
+        <div class="code-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=800&q=80" alt="Chat App"/>
+            <span class="card-badge badge-paid">Paid</span>
+          </div>
+          <div class="card-body-custom">
+            <div class="card-tech-row">
+              <span class="tech-tag">Socket.io</span>
+              <span class="tech-tag">Express</span>
+              <span class="tech-tag">React</span>
+            </div>
+            <div class="card-title-custom">Real-Time Chat App</div>
+            <p class="card-desc">WebSocket-powered messaging with rooms, notifications, and user presence indicators.</p>
+            <div class="card-footer-custom">
+              <div><span class="price-paid">$19</span><span class="price-old">$39</span></div>
+              <a href="#contact" class="btn-card">Get Code</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card 4 -->
+      <div class="col-md-6 col-lg-4 reveal delay-1">
+        <div class="code-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1618761714954-0b8cd0026356?w=800&q=80" alt="Portfolio"/>
+            <span class="card-badge badge-free">Free</span>
+          </div>
+          <div class="card-body-custom">
+            <div class="card-tech-row">
+              <span class="tech-tag">HTML</span>
+              <span class="tech-tag">CSS</span>
+              <span class="tech-tag">JS</span>
+            </div>
+            <div class="card-title-custom">Developer Portfolio</div>
+            <p class="card-desc">Animated portfolio template with projects, skills timeline, and contact form.</p>
+            <div class="card-footer-custom">
+              <div><span class="price-free">FREE</span></div>
+              <a href="#contact" class="btn-card">Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card 5 -->
+      <div class="col-md-6 col-lg-4 reveal delay-2">
+        <div class="code-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&q=80" alt="Auth System"/>
+            <span class="card-badge badge-paid">Paid</span>
+          </div>
+          <div class="card-body-custom">
+            <div class="card-tech-row">
+              <span class="tech-tag">Next.js</span>
+              <span class="tech-tag">JWT</span>
+              <span class="tech-tag">PostgreSQL</span>
+            </div>
+            <div class="card-title-custom">Auth System Pro</div>
+            <p class="card-desc">Complete auth with social login, 2FA, refresh tokens, role-based permissions.</p>
+            <div class="card-footer-custom">
+              <div><span class="price-paid">$24</span><span class="price-old">$49</span></div>
+              <a href="#contact" class="btn-card">Get Code</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card 6 -->
+      <div class="col-md-6 col-lg-4 reveal delay-3">
+        <div class="code-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&q=80" alt="API Boilerplate"/>
+            <span class="card-badge badge-free">Free</span>
+          </div>
+          <div class="card-body-custom">
+            <div class="card-tech-row">
+              <span class="tech-tag">Node.js</span>
+              <span class="tech-tag">Express</span>
+              <span class="tech-tag">REST</span>
+            </div>
+            <div class="card-title-custom">REST API Boilerplate</div>
+            <p class="card-desc">Production-ready REST API starter with auth, validation, error handling, and tests.</p>
+            <div class="card-footer-custom">
+              <div><span class="price-free">FREE</span></div>
+              <a href="#contact" class="btn-card">Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5 reveal">
+      <a href="#contact" class="btn-ghost">View All 200+ Projects →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES ────────────────────────────────────────────────────────── -->
+<section id="services" class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <p class="section-eyebrow">What We Offer</p>
+      <h2 class="section-title">Everything You Need</h2>
+      <div class="divider mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3 reveal delay-1">
+        <div class="service-card">
+          <i class="bi bi-code-slash service-icon"></i>
+          <div class="service-title">Ready-Made Code</div>
+          <p class="service-desc">Download fully functional projects. No setup headaches — just clone and run.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal delay-2">
+        <div class="service-card">
+          <i class="bi bi-book service-icon"></i>
+          <div class="service-title">Documentation</div>
+          <p class="service-desc">Every project comes with step-by-step setup docs, API references, and video guides.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal delay-3">
+        <div class="service-card">
+          <i class="bi bi-patch-check service-icon"></i>
+          <div class="service-title">Quality Assured</div>
+          <p class="service-desc">All code is reviewed, tested, linted, and follows industry-standard best practices.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal delay-4">
+        <div class="service-card">
+          <i class="bi bi-arrow-repeat service-icon"></i>
+          <div class="service-title">Lifetime Updates</div>
+          <p class="service-desc">Paid projects receive free updates forever. Stay current with every framework release.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal delay-1">
+        <div class="service-card">
+          <i class="bi bi-headset service-icon"></i>
+          <div class="service-title">Priority Support</div>
+          <p class="service-desc">Stuck on implementation? Our developers respond within 24 hours.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal delay-2">
+        <div class="service-card">
+          <i class="bi bi-shield-check service-icon"></i>
+          <div class="service-title">Secure Codebase</div>
+          <p class="service-desc">Security audited code with no known vulnerabilities. Safe to deploy to production.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal delay-3">
+        <div class="service-card">
+          <i class="bi bi-phone service-icon"></i>
+          <div class="service-title">Mobile First</div>
+          <p class="service-desc">All UI templates are fully responsive and tested across all major devices and browsers.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal delay-4">
+        <div class="service-card">
+          <i class="bi bi-people service-icon"></i>
+          <div class="service-title">Community Access</div>
+          <p class="service-desc">Join our private Discord with 5,000+ developers. Share, collaborate, and grow.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─────────────────────────────────────────────────────── -->
+<section id="testimonials" class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <p class="section-eyebrow">Developer Reviews</p>
+      <h2 class="section-title">Loved by Developers</h2>
+      <div class="divider mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal delay-1">
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p class="testi-text">The e-commerce source code saved me 3 weeks of work. Everything was perfectly documented and ran on first deployment.</p>
+          <div class="testi-author">
+            <img src="https://i.pravatar.cc/80?img=11" alt="Alex" class="testi-avatar"/>
+            <div>
+              <div class="testi-name">Alex Johnson</div>
+              <div class="testi-role">Full Stack Developer, USA</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal delay-2">
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p class="testi-text">Best investment for a developer. I've used 6 projects from here and every single one was clean, scalable code.</p>
+          <div class="testi-author">
+            <img src="https://i.pravatar.cc/80?img=32" alt="Priya" class="testi-avatar"/>
+            <div>
+              <div class="testi-name">Priya Sharma</div>
+              <div class="testi-role">React Developer, India</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal delay-3">
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p class="testi-text">The chat app source code was incredible. Socket.io integration was flawless. The support team helped me customize it perfectly.</p>
+          <div class="testi-author">
+            <img src="https://i.pravatar.cc/80?img=52" alt="Marcus" class="testi-avatar"/>
+            <div>
+              <div class="testi-name">Marcus Weber</div>
+              <div class="testi-role">Backend Engineer, Germany</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRICING ─────────────────────────────────────────────────────────── -->
+<section id="pricing" class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <p class="section-eyebrow">Pricing Plans</p>
+      <h2 class="section-title">Simple, Transparent Pricing</h2>
+      <div class="divider mx-auto"></div>
+      <p class="section-sub mx-auto">Choose what works best for your workflow.</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <!-- starter -->
+      <div class="col-md-6 col-lg-4 reveal delay-1">
+        <div class="pricing-card">
+          <div class="pricing-plan-name">Starter</div>
+          <div class="pricing-price"><sup>$</sup>0<span>/mo</span></div>
+          <hr class="pricing-divider"/>
+          <div class="pricing-feature"><i class="bi bi-check-lg"></i> Access to all FREE projects</div>
+          <div class="pricing-feature"><i class="bi bi-check-lg"></i> Basic documentation</div>
+          <div class="pricing-feature"><i class="bi bi-check-lg"></i> Community forum access</div>
+          <div class="pricing-feature off"><i class="bi bi-x-lg"></i> Paid source codes</div>
+          <div class="pricing-feature off"><i class="bi bi-x-lg"></i> Priority support</div>
+          <div class="pricing-feature off"><i class="bi bi-x-lg"></i> Lifetime updates</div>
+          <div class="mt-4">
+            <a href="#contact" class="btn-ghost d-block text-center" style="padding:14px">Get Started Free</a>
+          </div>
+        </div>
+      </div>
+      <!-- pro -->
+      <div class="col-md-6 col-lg-4 reveal delay-2">
+        <div class="pricing-card featured">
+          <div class="pricing-popular">Most Popular</div>
+          <div class="pricing-plan-name">Pro</div>
+          <div class="pricing-price"><sup>$</sup>19<span>/mo</span></div>
+          <hr class="pricing-divider"/>
+          <div class="pricing-feature"><i class="bi bi-check-lg"></i> Access to all FREE projects</div>
+          <div class="pricing-feature"><i class="bi bi-check-lg"></i> 10 paid projects / month</div>
+          <div class="pricing-feature"><i class="bi bi-check-lg"></i> Full documentation + videos</div>
+          <div class="pricing-feature"><i class="bi bi-check-lg"></i> Priority email support</div>
+          <div class="pricing-feature"><i class="bi bi-check-lg"></i> Lifetime updates on downloads</div>
+          <div class="pricing-feature off"><i class="bi bi-x-lg"></i> Unlimited access</div>
+          <div class="mt-4">
+            <a href="#contact" class="btn-primary-custom d-block text-center">Start Pro</a>
+          </div>
+        </div>
+      </div>
+      <!-- elite -->
+      <div class="col-md-6 col-lg-4 reveal delay-3">
+        <div class="pricing-card">
+          <div class="pricing-plan-name">Elite</div>
+          <div class="pricing-price"><sup>$</sup>49<span>/mo</span></div>
+          <hr class="pricing-divider"/>
+          <div class="pricing-feature"><i class="bi bi-check-lg"></i> Unlimited project access</div>
+          <div class="pricing-feature"><i class="bi bi-check-lg"></i> All free + all paid codes</div>
+          <div class="pricing-feature"><i class="bi bi-check-lg"></i> 1-on-1 support sessions</div>
+          <div class="pricing-feature"><i class="bi bi-check-lg"></i> Early access to new releases</div>
+          <div class="pricing-feature"><i class="bi bi-check-lg"></i> Private Discord channel</div>
+          <div class="pricing-feature"><i class="bi bi-check-lg"></i> Custom code requests</div>
+          <div class="mt-4">
+            <a href="#contact" class="btn-ghost d-block text-center" style="padding:14px">Go Elite</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─────────────────────────────────────────────────────────── -->
+<section id="contact" class="section-pad">
+  <div class="contact-bg"></div>
+  <div class="container" style="position:relative; z-index:1">
+    <div class="row g-5">
+      <div class="col-lg-5 reveal reveal-left">
+        <p class="section-eyebrow">Get In Touch</p>
+        <h2 class="section-title">Let's Talk Code</h2>
+        <div class="divider"></div>
+        <p class="section-sub mb-5">Have a question about a project, want a custom solution, or need help with integration? Reach out — we respond fast.</p>
+
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="bi bi-envelope"></i></div>
+          <div>
+            <div class="contact-info-label">Email</div>
+            <div class="contact-info-val">hello@The Creative Coder.dev</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="bi bi-discord"></i></div>
+          <div>
+            <div class="contact-info-label">Discord</div>
+            <div class="contact-info-val">discord.gg/The Creative Coder</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="bi bi-github"></i></div>
+          <div>
+            <div class="contact-info-label">GitHub</div>
+            <div class="contact-info-val">github.com/The Creative Coder</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal reveal-right">
+        <div style="background:var(--card); border:1px solid var(--border); border-radius:4px; padding:40px;">
+          <div class="row g-0">
+            <div class="col-md-6 pe-md-2">
+              <input type="text" class="contact-input" placeholder="Your Name"/>
+            </div>
+            <div class="col-md-6 ps-md-2">
+              <input type="email" class="contact-input" placeholder="Email Address"/>
+            </div>
+          </div>
+          <input type="text" class="contact-input" placeholder="Subject (e.g. Custom project request)"/>
+          <textarea class="contact-input" placeholder="Tell us about your project or question..."></textarea>
+          <button class="btn-primary-custom w-100" style="padding:16px">
+            <i class="bi bi-send me-2"></i> Send Message
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ──────────────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-logo">Code<span>Vault</span></div>
+        <p class="footer-desc">Premium and free source codes for developers who ship fast. Built with ❤️ for the dev community.</p>
+        <div class="footer-social">
+          <a href="#" class="social-icon"><i class="bi bi-github"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-discord"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-4 col-lg-2">
+        <div class="footer-heading">Explore</div>
+        <a class="footer-link" href="#projects">All Projects</a>
+        <a class="footer-link" href="#projects">Free Codes</a>
+        <a class="footer-link" href="#projects">Paid Codes</a>
+        <a class="footer-link" href="#pricing">Pricing</a>
+        <a class="footer-link" href="#services">Services</a>
+      </div>
+      <div class="col-sm-4 col-lg-2">
+        <div class="footer-heading">Tech Stack</div>
+        <a class="footer-link" href="#">React.js</a>
+        <a class="footer-link" href="#">Next.js</a>
+        <a class="footer-link" href="#">Node.js</a>
+        <a class="footer-link" href="#">Vue.js</a>
+        <a class="footer-link" href="#">Python</a>
+      </div>
+      <div class="col-sm-4 col-lg-2">
+        <div class="footer-heading">Company</div>
+        <a class="footer-link" href="#about">About</a>
+        <a class="footer-link" href="#contact">Contact</a>
+        <a class="footer-link" href="#">Blog</a>
+        <a class="footer-link" href="#">Affiliate</a>
+        <a class="footer-link" href="#">Changelog</a>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <div class="footer-heading">Legal</div>
+        <a class="footer-link" href="#">Privacy Policy</a>
+        <a class="footer-link" href="#">Terms of Use</a>
+        <a class="footer-link" href="#">License</a>
+        <a class="footer-link" href="#">Refunds</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 The Creative Coder. All rights reserved.</p>
+      <p>Made with <span style="color:var(--cyan)">❯_</span> for developers everywhere</p>
+    </div>
+  </div>
+</footer>
+
+<!-- scroll to top -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  /* ── Navbar scroll ── */
+  const navbar = document.getElementById('navbar');
+  const scrollTop = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      navbar.classList.add('scrolled');
+      scrollTop.classList.add('show');
+    } else {
+      navbar.classList.remove('scrolled');
+      scrollTop.classList.remove('show');
+    }
+  });
+
+  /* ── Scroll Reveal ── */
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* ── Filter buttons ── */
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      /* In a real app you'd filter cards here */
+    });
+  });
+
+  /* ── Active nav link highlighting ── */
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    document.querySelectorAll('.nav-link-custom').forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--cyan)'
+        : '';
+    });
+  });
+
+  /* ── Smooth close mobile menu on link click ── */
+  document.querySelectorAll('.nav-link-custom, .nav-cta').forEach(link => {
+    link.addEventListener('click', () => {
+      const collapse = bootstrap.Collapse.getInstance(document.getElementById('navMenu'));
+      if (collapse) collapse.hide();
+    });
+  });
+</script>
+</body>
+</html>
